@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Chinnu! ✨</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:#fff}
+body{overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#49306d 0%,#171039 48%,#050510 100%);display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}.stars{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd98a 1px,transparent 1.5px);background-size:97px 113px,151px 137px;background-position:0 0,43px 61px;opacity:.35}
+.card{position:relative;z-index:2;width:min(90vw,650px);padding:clamp(25px,5vw,52px);text-align:center;border:1px solid rgba(255,220,145,.5);border-radius:28px;background:linear-gradient(145deg,rgba(35,22,66,.86),rgba(10,10,31,.8));box-shadow:0 0 70px rgba(255,190,70,.15),inset 0 0 35px rgba(255,255,255,.035);backdrop-filter:blur(8px)}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;color:#f9d98c;font:12px Arial,sans-serif}h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:18px 0 8px;color:#ffe5a4;text-shadow:0 0 22px rgba(255,191,70,.55)}
+.year{font:700 clamp(54px,12vw,100px)/1 Arial,sans-serif;letter-spacing:.04em;color:#fff4d5;text-shadow:0 0 12px #ffbd50,0 0 38px rgba(255,174,54,.8)}
+.subtitle{font:15px/1.7 Arial,sans-serif;color:#e7ddf7;margin:22px auto 27px;max-width:470px}
+button{border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(110deg,#ffe6a0,#e8a83b);color:#24142a;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 7px 25px rgba(238,174,61,.3);transition:transform .2s}button:hover{transform:translateY(-2px) scale(1.03)}
+.message{display:none;margin:25px auto 0;max-width:480px;color:#fff2d1;font:italic 19px/1.65 Georgia,serif;animation:rise .8s ease both}.message.show{display:block}.signature{display:block;margin-top:15px;color:#f6c96f;font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.hint{margin-top:22px;color:#aaa1c3;font:11px Arial,sans-serif;letter-spacing:.08em}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.card{padding:30px 20px}.subtitle{font-size:14px}.message{font-size:17px}}
+</style></head>
+<body><canvas id="sky"></canvas><div class="stars"></div>
+<main class="card">
+<div class="eyebrow">A special wish for my sister</div><h1>Happy New Year</h1><div class="year">2027</div>
+<p class="subtitle">To my lovely sister, <strong style="color:#ffdc91">Chinnu</strong> — may your year sparkle with happiness, good health, success and beautiful surprises.</p>
+<button id="reveal">✨ Open your New Year surprise ✨</button>
+<div class="message" id="message">Dear Chinnu, you are more than a sister — you are a precious part of my life. May every day bring you reasons to smile, dreams that come true and memories that make you happy. Keep shining and never stop being your wonderful self. Love you, Chinnu! 💛<span class="signature">With lots of love</span></div>
+<div class="hint">TAP THE SURPRISE • LET THE CELEBRATION BEGIN</div></main>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let w,h,particles=[],rockets=[],last=0;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);w=innerWidth;h=innerHeight}addEventListener('resize',resize);resize();
+function burst(x,y,power=1){const colors=['#ffd166','#ff6b6b','#f7aef8','#9bf6ff','#ffffff','#caffbf'];for(let i=0;i<85*power;i++){let a=Math.random()*Math.PI*2,s=Math.random()*5+1.1;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:75+Math.random()*35,max:110,color:colors[Math.floor(Math.random()*colors.length)],r:Math.random()*2+1})}}
+function launch(){rockets.push({x:Math.random()*w,y:h+5,target:Math.random()*h*.52+35,v:Math.random()*3+5})}
+function frame(t){ctx.clearRect(0,0,w,h);if(t-last>650){launch();last=t}rockets.forEach((r,i)=>{r.y-=r.v;ctx.fillStyle='#ffe5a4';ctx.beginPath();ctx.arc(r.x,r.y,2.2,0,Math.PI*2);ctx.fill();if(r.y<=r.target){burst(r.x,r.y,1);rockets.splice(i,1)}});particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)});ctx.globalAlpha=1;requestAnimationFrame(frame)}requestAnimationFrame(frame);
+document.getElementById('reveal').addEventListener('click',()=>{document.getElementById('message').classList.add('show');document.getElementById('reveal').textContent='🎆 More wishes for you, Chinnu!';for(let i=0;i<7;i++)setTimeout(()=>burst(w*(.15+Math.random()*.7),h*(.12+Math.random()*.48),1.5),i*180);try{const AC=window.AudioContext||window.webkitAudioContext,a=new AC();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{let o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,a.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.08,a.currentTime+i*.18+.04);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+i*.18+.5);o.connect(g);g.connect(a.destination);o.start(a.currentTime+i*.18);o.stop(a.currentTime+i*.18+.55)})}catch(e){}});
+</script></body></html>
